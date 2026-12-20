@@ -1,5 +1,6 @@
 import ProductCardListComponent from "@/components/products/ProductCardListComponent";
 import { Suspense } from "react";
+import CategoryProductListComponent from "@/components/swr/CategoryProductListComponent";
 
 // logic of getAllProduct() fetch data from API (server-side)
 
@@ -15,6 +16,11 @@ export default function ProductPage(){
   return (
     <Suspense fallback={<h1>Loading...</h1>}>
        <ProductCardListComponent product={productList}/>
+
+       {/* all category data*/}
+       <h1 className="text-2xl">products category</h1>
+       <CategoryProductListComponent/>
+
     </Suspense> 
   )
 }
